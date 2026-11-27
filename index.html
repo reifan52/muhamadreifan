@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050510">
+<title>Portofolio</title>
+<style>
+:root{--bl:#3b82f6;--tx:#e8ecf8;--mu:#9aa3bd;--bd:rgba(255,255,255,.12);--sf:rgba(255,255,255,.05);--navy:#16224f;--cream:#f1ead6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#030310;color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(60% 50% at 80% 70%,rgba(30,64,175,.35),transparent),radial-gradient(50% 40% at 10% 10%,rgba(37,99,235,.15),transparent)}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+#pre{position:fixed;inset:0;z-index:99;background:#030310;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s}
+#pre b{font-size:5rem;font-weight:800}#pre b i{font-size:1.6rem;color:var(--bl);font-style:normal}
+#pre .bar{width:min(300px,70vw);height:2px;background:#222;margin:10px 0}#pre .bar div{height:100%;width:0;background:var(--bl)}
+#pre small{font-size:.7rem;color:var(--mu)}
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:2px;padding:6px;border-radius:999px;background:rgba(10,12,30,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--bd)}
+nav a,nav button{color:var(--tx);text-decoration:none;font-size:.88rem;padding:7px 15px;border-radius:999px;background:none;border:0;cursor:pointer;font-family:inherit}
+nav a.on,nav button.on{background:rgba(255,255,255,.14)}
+section{min-height:100vh;padding:110px 6vw 60px;max-width:1200px;margin:0 auto}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center}
+.hero h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.1}
+.g{background:linear-gradient(90deg,#3b82f6,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.typ{color:#7cb0ff;font-weight:600;margin:12px 0;min-height:1.6em}.typ:after{content:"|";margin-left:2px}
+.hero p.d{color:var(--mu);max-width:480px}
+.btns{display:flex;gap:10px;margin:22px 0;flex-wrap:wrap}
+.b{padding:10px 20px;border-radius:10px;font-size:.9rem;text-decoration:none;color:#fff;border:1px solid var(--bd);background:rgba(255,255,255,.05);cursor:pointer;font-family:inherit}
+.b.p{background:var(--bl);border-color:var(--bl)}
+.fm{display:flex;align-items:center;gap:10px;font-size:.7rem;letter-spacing:.15em;color:#7cb0ff}
+.ic{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;border:1px solid var(--bd);border-radius:9px;background:var(--sf);color:var(--tx)}
+.ic svg,.sc svg{width:16px;height:16px;fill:currentColor}
+
+/* ===== KARTU PELAJAR (lanyard + holder) ===== */
+.stage{position:relative;perspective:1100px;display:flex;justify-content:center;height:560px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#swing{position:relative;width:230px;transform-origin:50% 0;transform-style:preserve-3d;margin-top:-20px;will-change:transform}
+.strap{position:relative;width:30px;height:150px;margin:0 auto;overflow:hidden;background:#101014;border-left:2px solid #2a2a33;border-right:2px solid #2a2a33;display:flex;justify-content:center;align-items:flex-start}
+.strap span{writing-mode:vertical-rl;font-size:9px;font-weight:800;letter-spacing:1px;color:#fff;white-space:nowrap;padding-top:6px}
+.clip{width:34px;height:20px;margin:0 auto;border-radius:3px 3px 6px 6px;background:linear-gradient(180deg,#d4d7de,#7f838d);box-shadow:0 2px 4px rgba(0,0,0,.5)}
+.ring{position:absolute;left:50%;top:164px;width:16px;height:24px;margin-left:-8px;border:3px solid #c7cad2;border-radius:10px;pointer-events:none;transform:translateZ(6px);box-shadow:0 1px 3px rgba(0,0,0,.6)}
+#card{position:relative;width:230px;height:350px;margin-top:2px;transform-style:preserve-3d;cursor:grab}
+#card:active{cursor:grabbing}
+.f{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;background:#16131b;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.08)}
+.f.bk{transform:rotateY(180deg)}
+.slot{position:absolute;left:50%;top:7px;width:58px;height:10px;margin-left:-29px;border-radius:6px;background:#050510;box-shadow:inset 0 1px 3px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.1)}
+.in{position:relative;height:100%;margin-top:6px;background:var(--cream);border-radius:10px;overflow:hidden;color:var(--navy);text-align:center;
+background-image:linear-gradient(rgba(22,34,79,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(22,34,79,.06) 1px,transparent 1px);background-size:18px 18px}
+.r1{display:flex;justify-content:space-between;align-items:center;padding:14px 10px 0}
+.tag{background:var(--navy);color:#fff;font-weight:800;font-size:.68rem;letter-spacing:.5px;padding:3px 12px;transform:skewX(-6deg)}
+.sch{display:flex;align-items:center;gap:5px;text-align:left}
+.sch img,.sch .lg{width:30px;height:30px;object-fit:contain;border-radius:50%;background:#fff;flex:0 0 30px}
+.sch small{font-size:.44rem;font-weight:800;line-height:1.15;max-width:62px;color:var(--navy)}
+.big{font-family:Impact,"Arial Narrow","Arial Black",sans-serif;font-size:1.9rem;line-height:1;letter-spacing:-.5px;margin:8px 0 0;font-weight:900;white-space:nowrap;color:var(--navy)}
+.pan{position:relative;margin:8px 12px 0;height:150px;border-radius:8px;background:linear-gradient(160deg,#2a6b95,#0c2d4a 70%);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pan:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(170deg,rgba(255,255,255,.07) 0 3px,transparent 3px 14px)}
+.av{position:relative;width:124px;height:124px;border-radius:50%;border:4px solid var(--cream);box-shadow:0 0 0 2px var(--navy);overflow:hidden;background:#e11d2e}
+.av img,.av .ph{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;background:#e11d2e}
+.nmb{position:relative;display:inline-block;max-width:92%;margin-top:-12px;background:var(--cream);border:2px solid var(--navy);color:var(--navy);font-weight:800;font-size:.64rem;letter-spacing:.2px;padding:4px 8px;text-transform:uppercase;line-height:1.2}
+.mini{font-size:.5rem;font-weight:700;margin-top:7px;padding:0 10px;line-height:1.3;opacity:.85}
+.pt{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;padding:0 12px 8px;font-family:Impact,"Arial Narrow","Arial Black",sans-serif;font-size:1.25rem;letter-spacing:1px;color:var(--navy)}
+.pt small{font-family:system-ui,sans-serif;font-size:.42rem;font-weight:700;text-align:right;max-width:98px;line-height:1.25}
+/* ===== corak kartu (hanya sisi depan) ===== */
+#card .f:not(.bk) .in{background-image:repeating-radial-gradient(circle at 8% 22%,transparent 0 11px,rgba(22,34,79,.07) 11px 12px),repeating-radial-gradient(circle at 95% 72%,transparent 0 13px,rgba(22,34,79,.07) 13px 14px),linear-gradient(rgba(22,34,79,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(22,34,79,.05) 1px,transparent 1px);background-size:100% 100%,100% 100%,18px 18px,18px 18px}
+#card .f:not(.bk) .big{position:relative;margin:12px 12px 0;padding:3px 0}
+#card .f:not(.bk) .big:before{content:"";position:absolute;inset:0;border:1px solid rgba(22,34,79,.75);pointer-events:none}
+#card .f:not(.bk) .big:after,#card .f:not(.bk) .vt:after{content:"";position:absolute;inset:-3px;pointer-events:none;background:radial-gradient(circle at 0 0,var(--navy) 2.5px,transparent 3px),radial-gradient(circle at 100% 0,var(--navy) 2.5px,transparent 3px),radial-gradient(circle at 0 100%,var(--navy) 2.5px,transparent 3px),radial-gradient(circle at 100% 100%,var(--navy) 2.5px,transparent 3px)}
+#card .f:not(.bk) .r1{padding-top:12px}
+.vt{position:absolute;right:6px;top:9px;bottom:9px;width:22px;background:var(--cream);border:1px solid var(--navy);display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-family:Impact,"Arial Narrow","Arial Black",sans-serif;font-size:.62rem;letter-spacing:1.5px;color:var(--navy);white-space:nowrap}
+.vt:after{inset:-4px}
+#card .f:not(.bk) .pt{background:var(--navy);color:var(--cream);align-items:center;padding:5px 12px}
+#card .f:not(.bk) .pan{height:134px}
+#card .f:not(.bk) .pt small{line-height:1.15}
+#card .f:not(.bk) .pt small{color:var(--cream);opacity:.9}
+.hint{text-align:center;color:var(--mu);font-size:.75rem}
+
+h2.t{font-size:clamp(1.8rem,5vw,2.6rem);text-align:center;margin-bottom:26px}
+.tabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:0 auto 28px;padding:6px;width:fit-content;max-width:100%;border:1px solid var(--bd);border-radius:14px;background:var(--sf)}
+.tabs button{display:flex;gap:6px;align-items:center;padding:9px 16px;border:0;border-radius:10px;background:none;color:var(--mu);cursor:pointer;font-size:.88rem;font-family:inherit}
+.tabs button.on{background:var(--bl);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.cd{background:rgba(10,14,34,.8);border:1px solid var(--bd);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.cd img,.cd .ph{width:100%;height:150px;object-fit:cover;border-radius:8px;background:linear-gradient(135deg,#16224a,#0a0f25)}
+.cd h3{font-size:1.1rem}.cd p,.mt{color:var(--mu);font-size:.88rem}
+.cd a{margin-top:auto;align-self:flex-start;padding:7px 14px;border:1px solid var(--bd);border-radius:8px;color:#fff;text-decoration:none;font-size:.85rem}
+.cd a:hover{background:rgba(59,130,246,.25)}
+.tl{text-align:center;padding:30px 10px;font-weight:600}
+
+/* TECH STACK (dengan logo) */
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.tc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:22px 10px;min-height:140px;border:1px solid var(--bd);border-radius:16px;background:rgba(40,60,140,.28);font-weight:700;font-size:.9rem;text-align:center;transition:transform .2s,background .2s}
+.tc:hover{transform:translateY(-4px);background:rgba(59,130,246,.22)}
+.ti{width:48px;height:48px;object-fit:contain;display:block}
+.ti.inv{filter:brightness(0) invert(1)}
+.tf{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(59,130,246,.3);font-size:1.4rem;font-weight:800;color:#fff;flex:0 0 auto}
+
+/* HALAMAN DETAILS PROJECT */
+#dt{position:fixed;inset:0;z-index:70;overflow-y:auto;overflow-x:hidden;background:radial-gradient(60% 50% at 20% 60%,rgba(30,64,175,.45),transparent),radial-gradient(50% 40% at 90% 10%,rgba(37,99,235,.18),transparent),#030310}
+#dt[hidden]{display:none}
+.dw{max-width:1200px;margin:0 auto;padding:36px 6vw 70px}
+.crumb{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:.95rem;margin-bottom:56px}
+.crumb button{font-family:inherit;font-size:inherit;cursor:pointer;border:0;background:none;color:#7cb0ff}
+.crumb .bk2{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border:1px solid var(--bd);border-radius:10px;background:var(--sf);color:var(--tx)}
+.crumb .bk2:hover{background:rgba(59,130,246,.25)}
+.crumb span{color:var(--mu)}
+.dg{display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:center}
+.dh{font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.05;font-weight:800;margin-bottom:22px;overflow-wrap:anywhere}
+.dp{color:#c7cfe6;font-size:1.02rem;max-width:560px;white-space:pre-line}
+.dth{margin:30px 0 14px;font-size:1.2rem}
+.chips{display:flex;flex-wrap:wrap;gap:10px;max-width:560px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid var(--bd);border-radius:12px;background:rgba(255,255,255,.07);font-size:.9rem;font-weight:600}
+.chip .ti,.chip .tf{width:20px;height:20px;border-radius:5px;font-size:.7rem}
+.dl{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.dimg{border-radius:16px;overflow:hidden;border:1px solid var(--bd);background:rgba(10,14,34,.8);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.dimg img{width:100%;display:block}
+.dimg .ph{width:100%;aspect-ratio:16/10;background:linear-gradient(135deg,#16224a,#0a0f25)}
+
+/* ABOUT: foto biasa 9:16, tanpa efek */
+.ab{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:start}
+.pic-wrap{position:relative;width:100%;aspect-ratio:9/16;border-radius:18px;overflow:hidden;border:2px solid var(--bl);background:#10204a}
+.ab .pic{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.ab h3{margin:18px 0 8px;color:#7cb0ff}.it{padding:10px 14px;border-left:2px solid var(--bl);margin-bottom:8px;background:var(--sf);border-radius:0 8px 8px 0}
+
+/* PEMUTAR MUSIK */
+.mu{margin-top:26px;padding:16px;display:flex;gap:16px;align-items:center;border:1px solid var(--bd);border-radius:16px;background:linear-gradient(135deg,rgba(26,26,32,.95),rgba(14,18,40,.95))}
+.sp-cover{position:relative;flex:0 0 96px;width:96px;height:96px;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#3b2a8f,#1db954);box-shadow:0 8px 20px rgba(0,0,0,.45)}
+.sp-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.sp-cover.ok img{display:block}
+.sp-cover svg{width:38px;height:38px;fill:rgba(255,255,255,.85)}
+.sp-cover.ok svg{display:none}
+.sp-body{flex:1;min-width:0}
+.sp-tt{font-weight:700;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-sub{color:var(--mu);font-size:.82rem;margin-bottom:10px}
+.sp-row{display:flex;align-items:center;gap:12px}
+.sp-play{flex:0 0 44px;width:44px;height:44px;border-radius:50%;border:0;background:#1db954;color:#000;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s}
+.sp-play:hover{transform:scale(1.06)}.sp-play:active{transform:scale(.95)}
+.sp-play svg{width:20px;height:20px;fill:currentColor}
+.sp-bar{flex:1;min-width:0}
+.sp-track{position:relative;height:14px;cursor:pointer;touch-action:none}
+.sp-track:before{content:"";position:absolute;left:0;right:0;top:5px;height:4px;border-radius:4px;background:rgba(255,255,255,.18)}
+.sp-fill{position:absolute;left:0;top:5px;height:4px;width:0;border-radius:4px;background:#fff}
+.sp-track:hover .sp-fill{background:#1db954}
+.sp-time{display:flex;justify-content:space-between;font-size:.7rem;color:var(--mu);margin-top:2px}
+
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pn{background:rgba(10,14,34,.8);border:1px solid var(--bd);border-radius:14px;padding:20px}
+.pn h3{color:#7cb0ff;margin-bottom:10px}
+input,textarea{width:100%;margin:6px 0 12px;padding:10px 12px;background:rgba(255,255,255,.04);border:1px solid var(--bd);border-radius:8px;color:var(--tx);font:inherit}
+.sc{display:flex;align-items:center;gap:12px;padding:12px;margin-top:10px;border:1px solid var(--bd);border-radius:10px;background:var(--sf);color:var(--tx);text-decoration:none}
+.sc small{display:block;color:var(--mu)}
+footer{border-top:1px solid var(--bd);padding:28px 6vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;color:var(--mu);font-size:.85rem}
+@media(max-width:800px){.hero,.ab,.ct,.dg{grid-template-columns:1fr}.dg{gap:28px}.crumb{margin-bottom:32px}.ab .pic-wrap{max-width:260px;margin:0 auto}.stage{height:520px}nav a,nav button{padding:7px 10px;font-size:.8rem}.mu{flex-direction:column;text-align:center}.sp-row{width:100%}.sp-body{width:100%}.tg{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div id="pre"><b><span id="pn">0</span><i>%</i></b><div class="bar"><div id="pb"></div></div><small>Memuat assets...</small></div>
+<nav id="nav">
+<a href="#home" class="on">Home</a><a href="#about">About</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a>
+<button id="snd" type="button" title="Musik">&#9834;</button>
+</nav>
+<section id="home" class="hero">
+<div>
+<h1><span class="g">Welcome to</span><br>My Portfolio</h1>
+<div class="typ" id="typ"></div>
+<p class="d" id="intro"></p>
+<div class="btns"><a class="b p" href="#portfolio">Lihat Projek &rarr;</a><a class="b" href="#contact">Hubungi Saya</a></div>
+<div class="fm">FIND ME <span id="fm" style="display:flex;gap:8px"></span></div>
+</div>
+<div>
+<div class="stage" id="stage">
+<div id="swing">
+<div class="strap" id="strap"></div>
+<div class="clip"></div>
+<div id="card"></div>
+<div class="ring"></div>
+</div>
+</div>
+<div class="hint">Tarik atau klik kartunya</div>
+</div>
+</section>
+<section id="about">
+<h2 class="t">About</h2>
+<div class="ab"><div class="pic-wrap"><img class="pic" id="photo" alt="Foto"></div>
+<div><p id="bio" class="mt"></p><h3>Education</h3><div id="edu"></div><h3>Experience</h3><div id="exp"></div>
+<div class="mu">
+<div class="sp-cover" id="spc"><img id="spi" alt="Cover lagu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55A4 4 0 1014 17V7h4V3h-6z"/></svg></div>
+<div class="sp-body">
+<div class="sp-tt" id="mt"></div><div class="sp-sub" id="ms"></div>
+<div class="sp-row">
+<button type="button" class="sp-play" id="spp" aria-label="Putar"></button>
+<div class="sp-bar"><div class="sp-track" id="spt"><div class="sp-fill" id="spf"></div></div><div class="sp-time"><span id="spa">0:00</span><span id="spd">0:00</span></div></div>
+</div>
+</div>
+<audio id="au" preload="auto"></audio>
+</div></div></div>
+</section>
+<section id="portfolio">
+<h2 class="t">Portfolio</h2>
+<div class="tabs" id="tabs"></div>
+<div class="grid" id="grid"></div>
+</section>
+<section id="contact">
+<h2 class="t">Hubungi saya</h2>
+<div class="ct">
+<div class="pn"><h3>Hubungi</h3><p class="mt">Ada yang mau didiskusikan? Langsung kirim pesan aja ya...</p>
+<label class="mt" for="fn">Nama</label><input id="fn" placeholder="Nama Anda">
+<label class="mt" for="fe">Email</label><input id="fe" placeholder="Email Anda">
+<label class="mt" for="fm2">Pesan</label><textarea id="fm2" rows="4" placeholder="Pesan Anda"></textarea>
+<button class="b p" id="send" type="button" style="width:100%">Kirim Pesan</button></div>
+<div class="pn"><h3>FIND ME</h3><div id="soc"></div></div>
+</div>
+</section>
+<footer><b id="brand"></b><span id="copy"></span></footer>
+<div id="dt" hidden></div>
+<script>
+/* ============ EDIT BAGIAN INI SAJA ============ */
+var DATA = {
+  name: "Muhamad Reifan Alfarezi Ramdani",
+  brand: "Muhamad Reifan Alfarezi Ramdani.dev",
+  email: "oneetwopan@gmail.com",
+  roles: ["3D Creative Developer", "React & Three.js Enthusiast", "Web Developer"],
+  intro: "Halo, saya Muhamad Reifan Alfarezi Ramdani. Saya tertarik pada dunia teknologi, programming, dan cybersecurity. Saya suka belajar hal baru serta mengembangkan kemampuan di bidang digital.",
+  photo: "assets/foto-saya.jpg",            /* foto di HOME (kartu pelajar, tampil bulat) */
+  photoAbout: "assets/foto-about.jpg",      /* foto di ABOUT (ideal rasio 9:16) */
+  card: {   /* kartu pelajar */
+    school: "SMK INFORMATIKA BINA GENERASI 1&2",
+    title: "KARTU PELAJAR",
+    tag: "JUNIOR",            /* tulisan kecil di pojok kiri atas */
+    big: "DEVELOPER",         /* tulisan besar di kartu */
+    major: "JURUSAN TJKT", /* tulisan vertikal di kartu */
+    bottom: "PORTFOLIO",      /* tulisan besar di bagian bawah kartu */
+    slogan: "Don't repeat yourself", /* tulisan kecil di bagian bawah kartu */
+    logo: "assets/logo-sekolah.jpg",   /* logo sekolah (bisa diganti) */
+    nis: ""
+  },
+  education: [{ school: "SMK INFORMATIKA BINA GENERASI 1", detail: "Jurusan TJKT - 2026 s/d Sekarang" }],
+  experience: [{ place: "Microsoft", detail: "Web Developer - Suatu Hari Nanti" }],
+  /* MUSIK: tidak perlu file lokal.
+     - youtube : isi ID video YouTube (contoh "dQw4w9WgXcQ") -> lagu PENUH, langsung play
+     - src     : (opsional) link langsung ke file mp3 online
+     - kosongkan keduanya -> otomatis cari "title + sub" di iTunes (cuplikan 30 detik)
+     - cover   : (opsional) link gambar cover */
+ music: {title: "Panasea",sub: "RumahSakit", cover: "", src: "assets/panasea.mp3", youtube: ""},
+
+  /* ===== PROJECTS (3 project) =====
+     title  : judul project
+     desc   : deskripsi singkat (tampil di kartu)
+     detail : deskripsi panjang di halaman Details (boleh dikosongkan, otomatis pakai desc)
+     image  : gambar/screenshot project
+     tech   : daftar "Technologies Used" -> bebas diganti/ditambah (lihat daftar nama di bawah)
+     link   : link demo/live (isi "" kalau tidak ada)
+     github : link kode sumber (isi "" kalau tidak ada)
+  */
+  projects: [
+    {
+      title: "Website Perkenalan Diri",
+      desc: "Membuat website perkenalan diri sederhana menggunakan HTML, CSS, dan JavaScript untuk menampilkan profil, informasi pribadi, serta kemampuan diri dengan tampilan yang menarik dan mudah dipahami.",
+      detail: "Membuat website perkenalan diri sederhana menggunakan HTML, CSS, dan JavaScript untuk menampilkan profil, informasi pribadi, serta kemampuan diri dengan tampilan yang menarik dan mudah dipahami.",
+      image: "assets/project1.png",
+      tech: ["HTML", "CSS", "JavaScript", "VSCode"],
+      link: "",
+      github: ""
+    },
+    {
+      title: "Project Kedua",
+      desc: "Tulis deskripsi singkat project kedua Anda di sini.",
+      detail: "Tulis deskripsi lengkap project kedua Anda di sini. Jelaskan tujuan, fitur utama, dan peran Anda.",
+      image: "assets/project2.png",
+      tech: ["HTML", "CSS", "JavaScript", "Firebase", "Vercel"],
+      link: "",
+      github: ""
+    },
+    {
+      title: "Project Ketiga",
+      desc: "Tulis deskripsi singkat project ketiga Anda di sini.",
+      detail: "Tulis deskripsi lengkap project ketiga Anda di sini. Jelaskan tujuan, fitur utama, dan peran Anda.",
+      image: "assets/project3.png",
+      tech: ["PHP", "MySQL", "XAMPP", "Git", "GitHub"],
+      link: "",
+      github: ""
+    }
+  ],
+
+  certificates: [{ title: "Certificate Of Completion", desc: "CodeCraft Academy - 2026", image: "assets/certificates.jpg", link: "" }],
+  achievements: [{ title: "Nama Penghargaan", desc: "Penyelenggara - 2024", image: "", link: "" }],
+
+  /* ===== TECH STACK (logo otomatis dari namanya) =====
+     Nama yang punya logo: React, JavaScript, HTML5, HTML, CSS3, CSS, Font Awesome, Python, PHP,
+     MySQL, Supabase, Firebase, XAMPP, Git, GitHub, Vite, Vercel, VSCode, Android Studio, Capacitor,
+     Node.js, TypeScript, Tailwind CSS, Bootstrap, Figma, Laravel, MongoDB, Java, C, C++, Linux,
+     Docker, Next.js, Express, Three.js, Flutter, Kotlin, WordPress, Postman, jQuery, Vue.js, Sass,
+     PostgreSQL, SQLite, Canva, Photoshop, Illustrator
+     Nama lain tetap tampil, dengan huruf awal sebagai ikon. */
+  tech: ["React", "JavaScript", "HTML5", "CSS3", "Font Awesome", "Python", "PHP", "MySQL", "Supabase", "Firebase", "XAMPP", "Git", "GitHub", "Vite", "Vercel"],
+
+  social: [
+    { name: "Instagram", handle: "@oneetwopan", url: "https://www.instagram.com/oneetwopan?jplx=MTc0YzVlZmRrc2Qxbw==" },
+    { name: "TikTok", handle: "@VN.", url: "https://www.tiktok.com/@cinabedmud?_r=1&_t=ZS-9BfqfPo1xn5" },
+    { name: "GitHub", handle: "@reifan52", url: "https://github.com/reifan52" }
+  ]
+};
+
+(function () {
+  "use strict";
+  function $(i) { return document.getElementById(i); }
+  var EN = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return EN[c]; }); }
+  var O = "<svg viewBox='0 0 24 24'><path d='", C = "'/></svg>";
+  var ICONS = {
+    instagram: O + ["M12 7a5 5 0 100 10 5 5 0 000-10z", "m0 8.2A3.2 3.2 0 1112 8.8a3.2 3.2 0 010 6.4z", "M17.3 6.2a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z", "M7.5 2h9A5.5 5.5 0 0122 7.5v9a5.5 5.5 0 01-5.5 5.5h-9A5.5 5.5 0 012 16.5v-9A5.5 5.5 0 017.5 2z", "m0 1.8A3.7 3.7 0 003.8 7.5v9a3.7 3.7 0 003.7 3.7h9a3.7 3.7 0 003.7-3.7v-9a3.7 3.7 0 00-3.7-3.7h-9z"].join(" ") + C,
+    tiktok: O + ["M16.6 2h-3.2v13.2", "a2.8 2.8 0 11-2.8-2.8c.3 0 .6 0 .8.1", "V9.2a6 6 0 105.2 5.9V8.6", "a7.4 7.4 0 004.3 1.4V6.8", "a4.3 4.3 0 01-4.3-4.8z"].join(" ") + C,
+    github: O + ["M12 .5a11.5 11.5 0 00-3.6 22.4", "c.6.1.8-.2.8-.6v-2", "c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2", "a11 11 0 015.8 0", "c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2", "c0 .4.2.7.8.6", "A11.5 11.5 0 0012 .5z"].join(" ") + C
+  };
+  function im(src) { return src ? "<img src='" + esc(src) + "' alt=''>" : "<div class='ph'></div>"; }
+
+  /* ---------- logo teknologi (devicon via CDN) ---------- */
+  var DEV = "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/";
+  var TI = {
+    "react": "react/react-original", "javascript": "javascript/javascript-original", "js": "javascript/javascript-original",
+    "html5": "html5/html5-original", "html": "html5/html5-original", "css3": "css3/css3-original", "css": "css3/css3-original",
+    "font awesome": "fontawesome/fontawesome-original", "fontawesome": "fontawesome/fontawesome-original",
+    "python": "python/python-original", "php": "php/php-original", "mysql": "mysql/mysql-original",
+    "supabase": "supabase/supabase-original", "firebase": "firebase/firebase-original", "xampp": "xampp/xampp-original",
+    "git": "git/git-original", "github": "github/github-original", "vite": "vite/vite-original", "vercel": "vercel/vercel-original",
+    "vscode": "vscode/vscode-original", "vs code": "vscode/vscode-original", "visual studio code": "vscode/vscode-original",
+    "android studio": "androidstudio/androidstudio-original", "capacitor": "capacitor/capacitor-original",
+    "node.js": "nodejs/nodejs-original", "nodejs": "nodejs/nodejs-original", "node": "nodejs/nodejs-original",
+    "typescript": "typescript/typescript-original", "tailwind css": "tailwindcss/tailwindcss-original", "tailwind": "tailwindcss/tailwindcss-original",
+    "bootstrap": "bootstrap/bootstrap-original", "figma": "figma/figma-original", "laravel": "laravel/laravel-original",
+    "mongodb": "mongodb/mongodb-original", "java": "java/java-original", "c": "c/c-original", "c++": "cplusplus/cplusplus-original",
+    "linux": "linux/linux-original", "docker": "docker/docker-original", "next.js": "nextjs/nextjs-original", "nextjs": "nextjs/nextjs-original",
+    "express": "express/express-original", "three.js": "threejs/threejs-original", "threejs": "threejs/threejs-original",
+    "flutter": "flutter/flutter-original", "kotlin": "kotlin/kotlin-original", "wordpress": "wordpress/wordpress-plain",
+    "postman": "postman/postman-original", "jquery": "jquery/jquery-original", "vue.js": "vuejs/vuejs-original", "vue": "vuejs/vuejs-original",
+    "sass": "sass/sass-original", "postgresql": "postgresql/postgresql-original", "sqlite": "sqlite/sqlite-original",
+    "canva": "canva/canva-original", "photoshop": "photoshop/photoshop-original", "illustrator": "illustrator/illustrator-original"
+  };
+  var INV = { "github": 1, "vercel": 1, "next.js": 1, "nextjs": 1, "express": 1, "three.js": 1, "threejs": 1 };
+  function ticon(name) {
+    var n = String(name == null ? "" : name), k = n.toLowerCase().replace(/^\s+|\s+$/g, "");
+    var p = Object.prototype.hasOwnProperty.call(TI, k) ? TI[k] : "";
+    if (!p) return "<span class='tf'>" + esc(n.charAt(0).toUpperCase()) + "</span>";
+    return "<img class='ti" + (INV[k] ? " inv" : "") + "' src='" + DEV + p + ".svg' alt='' data-n='" + esc(n) + "' loading='lazy'>";
+  }
+
+  /* gambar yang gagal dimuat: jangan tampil rusak */
+  document.addEventListener("error", function (e) {
+    var t = e.target;
+    if (!t || t.tagName !== "IMG" || t.id === "photo" || t.id === "spi") return;
+    if (t.classList.contains("ti")) {
+      var f = document.createElement("span");
+      f.className = "tf";
+      f.textContent = (t.getAttribute("data-n") || "?").charAt(0).toUpperCase();
+      if (t.parentNode) t.parentNode.replaceChild(f, t);
+      return;
+    }
+    if (t.classList.contains("lg")) { t.style.visibility = "hidden"; return; }
+    var d = document.createElement("div");
+    d.className = "ph";
+    if (t.parentNode) t.parentNode.replaceChild(d, t);
+  }, true);
+
+  /* ---------- isi data ---------- */
+  document.title = DATA.name + " | Portofolio";
+  $("intro").textContent = DATA.intro;
+  $("bio").textContent = DATA.intro;
+  $("brand").textContent = ">_ " + DATA.brand;
+  $("copy").textContent = "\u00a9 " + new Date().getFullYear() + " " + DATA.name;
+
+  /* foto About: foto biasa, tanpa efek */
+  var ph = $("photo");
+  ph.onerror = function () {
+    this.onerror = null;
+    if (DATA.photo && this.getAttribute("src") !== DATA.photo) this.src = DATA.photo;
+  };
+  ph.src = DATA.photoAbout || DATA.photo || "";
+
+  /* tali lanyard */
+  var sw = "";
+  for (var s = 0; s < 4; s++) sw += DATA.name.toUpperCase() + "  \u2022  ";
+  $("strap").innerHTML = "<span>" + esc(sw) + "</span>";
+
+  /* kartu */
+  var K = DATA.card;
+  var lg = K.logo ? "<img class='lg' src='" + esc(K.logo) + "' alt=''>" : "<div class='lg'></div>";
+  $("card").innerHTML =
+    "<div class='f'><div class='slot'></div><div class='in'>" +
+      "<div class='r1'><span class='tag'>" + esc(K.tag || "") + "</span><span class='sch'>" + lg + "<small>" + esc(K.school) + "</small></span></div>" +
+      "<div class='big'>" + esc(K.big || "DEVELOPER") + "</div>" +
+      "<div class='pan'><div class='av'>" + im(DATA.photo) + "</div>" + (K.major ? "<div class='vt'>" + esc(K.major) + "</div>" : "") + "</div>" +
+      "<div class='nmb'>" + esc(DATA.name) + "</div>" +
+      "<div class='mini'>" + esc(K.title) + (K.nis ? " \u2022 " + esc(K.nis) : "") + "</div>" +
+      "<div class='pt'>" + esc(K.bottom || "PORTFOLIO") + (K.slogan ? "<small>" + esc(K.slogan) + "</small>" : "") + "</div>" +
+    "</div></div>" +
+    "<div class='f bk'><div class='slot'></div><div class='in'></div></div>";
+
+  $("edu").innerHTML = DATA.education.map(function (e) { return "<div class='it'><b>" + esc(e.school) + "</b><div class='mt'>" + esc(e.detail) + "</div></div>"; }).join("");
+  $("exp").innerHTML = DATA.experience.map(function (e) { return "<div class='it'><b>" + esc(e.place) + "</b><div class='mt'>" + esc(e.detail) + "</div></div>"; }).join("");
+
+  var icons = "", socs = "";
+  DATA.social.forEach(function (x) {
+    var ic = ICONS[x.name.toLowerCase()] || "";
+    icons += "<a class='ic' target='_blank' rel='noopener' href='" + esc(x.url) + "' title='" + esc(x.name) + "'>" + ic + "</a>";
+    socs += "<a class='sc' target='_blank' rel='noopener' href='" + esc(x.url) + "'><span class='ic'>" + ic + "</span><span><b>" + esc(x.name) + "</b><small>" + esc(x.handle) + "</small></span></a>";
+  });
+  $("fm").innerHTML = icons;
+  $("soc").innerHTML = socs;
+
+  $("send").onclick = function () {
+    var body = "Nama: " + $("fn").value + "\nEmail: " + $("fe").value + "\n\n" + $("fm2").value;
+    location.href = "mailto:" + DATA.email + "?subject=" + encodeURIComponent("Pesan dari " + $("fn").value) + "&body=" + encodeURIComponent(body);
+  };
+
+  /* ---------- tab portfolio ---------- */
+  var TABS = [["projects", "</> Projects"], ["certificates", "Certificates"], ["achievements", "Achievements"], ["tech", "Tech Stack"]];
+  function show(k) {
+    var h = "", g = $("grid");
+    if (k === "tech") {
+      g.className = "tg";
+      h = DATA.tech.map(function (t) { return "<div class='tc'>" + ticon(t) + "<span>" + esc(t) + "</span></div>"; }).join("");
+    } else {
+      g.className = "grid";
+      h = DATA[k].map(function (p, i) {
+        var a = "";
+        if (k === "projects") a = "<a href='#project/" + i + "'>Details &rarr;</a>";
+        else if (p.link) a = "<a target='_blank' rel='noopener' href='" + esc(p.link) + "'>Details &rarr;</a>";
+        return "<div class='cd'>" + im(p.image) + "<h3>" + esc(p.title) + "</h3><p>" + esc(p.desc) + "</p>" + a + "</div>";
+      }).join("");
+    }
+    g.innerHTML = h;
+    var bs = $("tabs").children;
+    for (var i = 0; i < bs.length; i++) bs[i].className = bs[i].getAttribute("data-k") === k ? "on" : "";
+  }
+  TABS.forEach(function (t) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("data-k", t[0]);
+    b.textContent = t[1];
+    b.onclick = function () { show(t[0]); };
+    $("tabs").appendChild(b);
+  });
+  show("projects");
+
+  /* ---------- halaman Details project ---------- */
+  var dt = $("dt"), inApp = false;
+  function okUrl(u) { return u && u !== "#" ? u : ""; }
+  function openD(i) {
+    var p = DATA.projects[i];
+    if (!p) { closeD(); return; }
+    var chips = "";
+    if (p.tech && p.tech.length) {
+      chips = "<h3 class='dth'>&lt;/&gt; Technologies Used</h3><div class='chips'>" +
+        p.tech.map(function (t) { return "<span class='chip'>" + ticon(t) + esc(t) + "</span>"; }).join("") + "</div>";
+    }
+    var lk = "";
+    if (okUrl(p.link)) lk += "<a class='b p' target='_blank' rel='noopener' href='" + esc(p.link) + "'>Lihat Project &rarr;</a>";
+    if (okUrl(p.github)) lk += "<a class='b' target='_blank' rel='noopener' href='" + esc(p.github) + "'>Source Code</a>";
+    dt.innerHTML =
+      "<div class='dw'>" +
+        "<div class='crumb'><button type='button' class='bk2' data-back>&larr; Back</button>" +
+        "<button type='button' data-back>Projects</button><span>&rsaquo;</span><b>" + esc(p.title) + "</b></div>" +
+        "<div class='dg'><div><h1 class='dh'>" + esc(p.title) + "</h1>" +
+        "<p class='dp'>" + esc(p.detail || p.desc) + "</p>" + chips +
+        (lk ? "<div class='dl'>" + lk + "</div>" : "") + "</div>" +
+        "<div class='dimg'>" + im(p.image) + "</div></div>" +
+      "</div>";
+    dt.hidden = false;
+    dt.scrollTop = 0;
+    document.body.style.overflow = "hidden";
+    document.title = p.title + " | " + DATA.name;
+  }
+  function closeD() {
+    if (dt.hidden) return;
+    dt.hidden = true;
+    dt.innerHTML = "";
+    document.body.style.overflow = "";
+    document.title = DATA.name + " | Portofolio";
+  }
+  function route(first) {
+    var m = /^#project\/(\d+)$/.exec(location.hash || "");
+    if (m) { if (!first) inApp = true; openD(parseInt(m[1], 10)); }
+    else closeD();
+  }
+  function goBack() {
+    if (inApp) { inApp = false; history.back(); }
+    else location.hash = "#portfolio";
+  }
+  dt.addEventListener("click", function (e) {
+    var t = e.target;
+    while (t && t !== dt) {
+      if (t.hasAttribute && t.hasAttribute("data-back")) { goBack(); return; }
+      t = t.parentNode;
+    }
+  });
+  document.addEventListener("keydown", function (e) {
+    if ((e.key === "Escape" || e.keyCode === 27) && !dt.hidden) goBack();
+  });
+  window.addEventListener("hashchange", function () { route(false); });
+  route(true);
+
+  /* ---------- pemutar musik (tanpa pilih file manual) ---------- */
+  
+  /* ---------- pemutar musik (tanpa pilih file manual) ---------- */
+  var M = DATA.music, au = $("au"), spp = $("spp");
+  var PLAY = "<svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg>";
+  var PAUSE = "<svg viewBox='0 0 24 24'><path d='M6 5h4v14H6zM14 5h4v14h-4z'/></svg>";
+
+  $("mt").textContent = M.title;
+  $("ms").textContent = M.sub;
+  spp.innerHTML = PLAY;
+
+  var ci = $("spi");
+  ci.onload = function () { $("spc").classList.add("ok"); };
+  ci.onerror = function () { $("spc").classList.remove("ok"); };
+  if (M.cover) ci.src = M.cover;
+
+  var useYT = !!M.youtube, yt = null, ytReady = false, ytTimer = 0;
+  var audioReady = false, wantPlay = false, msgT = 0;
+
+  function say(t) {
+    $("ms").textContent = t;
+    clearTimeout(msgT);
+    msgT = setTimeout(function () {
+      $("ms").textContent = M.sub;
+    }, 4000);
+  }
+
+  function fmt(t) {
+    if (!isFinite(t) || t < 0) t = 0;
+    var m = Math.floor(t / 60), s = Math.floor(t % 60);
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  function setUI(playing) {
+    spp.innerHTML = playing ? PAUSE : PLAY;
+    spp.setAttribute("aria-label", playing ? "Jeda" : "Putar");
+    $("snd").className = playing ? "on" : "";
+  }
+
+  function curT() {
+    return useYT ? (ytReady ? yt.getCurrentTime() : 0) : au.currentTime;
+  }
+
+  function durT() {
+    return useYT ? (ytReady ? yt.getDuration() : 0) : au.duration;
+  }
+
+  function upd() {
+    var d = durT(), c = curT();
+    $("spa").textContent = fmt(c);
+    $("spd").textContent = isFinite(d) ? fmt(d) : "0:00";
+    $("spf").style.width =
+      (isFinite(d) && d > 0 ? Math.min(100, c / d * 100) : 0) + "%";
+  }
+
+  /* --- mode YouTube --- */
+  if (useYT) {
+    var holder = document.createElement("div");
+    holder.id = "ytp";
+    holder.style.cssText =
+      "position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none";
+    document.body.appendChild(holder);
+
+    window.onYouTubeIframeAPIReady = function () {
+      yt = new YT.Player("ytp", {
+        width: "1",
+        height: "1",
+        videoId: M.youtube,
+        playerVars: { playsinline: 1, controls: 0, rel: 0 },
+        events: {
+          onReady: function () {
+            ytReady = true;
+            upd();
+
+            if (!M.cover) {
+              ci.src = "https://i.ytimg.com/vi/" +
+                M.youtube + "/hqdefault.jpg";
+            }
+
+            if (wantPlay) yt.playVideo();
+          },
+          onStateChange: function (e) {
+            var s = e.data;
+
+            if (s === 1) {
+              setUI(true);
+              clearInterval(ytTimer);
+              ytTimer = setInterval(upd, 500);
+            } else {
+              setUI(false);
+              clearInterval(ytTimer);
+              upd();
+            }
+
+            if (s === 0) {
+              yt.seekTo(0);
+              yt.pauseVideo();
+            }
+          },
+          onError: function () {
+            fallbackAudio();
+          }
+        }
+      });
+    };
+
+    var tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
+  }
+
+  function fallbackAudio() {
+    if (!useYT) return;
+
+    useYT = false;
+    clearInterval(ytTimer);
+
+    try {
+      if (yt && yt.destroy) yt.destroy();
+    } catch (e) {}
+
+    bindAudio();
+
+    if (M.src) useSrc(M.src);
+    else findOnline();
+  }
+
+  if (useYT) {
+    setTimeout(function () {
+      if (!ytReady) fallbackAudio();
+    }, 6000);
+  }
+
+  /* --- mode audio --- */
+  function useSrc(u) {
+  audioReady = false;
+  wantPlay = true;
+
+  au.pause();
+  au.removeAttribute("src");
+  au.load();
+
+  au.src = new URL(u, document.baseURI).href;
+  au.load();
+}
+
+  function findOnline() {
+    var q = encodeURIComponent(M.title + " " + M.sub);
+    var done = false;
+    var cb = "itcb" + Date.now();
+    var sc = document.createElement("script");
+
+    function fail() {
+      if (done) return;
+      done = true;
+      wantPlay = false;
+      setUI(false);
+      say("Lagu tidak ditemukan, cek koneksi internet");
+    }
+
+    window[cb] = function (j) {
+      if (done) return;
+      done = true;
+
+      var rs = (j && j.results) || [];
+      var hit = null, i;
+
+      for (i = 0; i < rs.length; i++) {
+        if (
+          rs[i].previewUrl &&
+          (rs[i].artistName || "").toLowerCase()
+            .replace(/\s/g, "").indexOf("rumahsakit") > -1
+        ) {
+          hit = rs[i];
+          break;
+        }
+      }
+
+      if (!hit) {
+        for (i = 0; i < rs.length; i++) {
+          if (rs[i].previewUrl) {
+            hit = rs[i];
+            break;
+          }
+        }
+      }
+
+      if (!hit) return fail();
+
+      if (!M.cover && hit.artworkUrl100) {
+        ci.src = hit.artworkUrl100.replace("100x100", "300x300");
+      }
+
+      useSrc(hit.previewUrl);
+    };
+
+    sc.onerror = fail;
+    sc.src = "https://itunes.apple.com/search?term=" +
+      q + "&media=music&entity=song&limit=10&callback=" + cb;
+
+    document.head.appendChild(sc);
+    setTimeout(fail, 8000);
+  }
+
+  var bound = false;
+
+  function bindAudio() {
+    if (bound) return;
+    bound = true;
+
+    au.addEventListener("canplay", function () {
+      audioReady = true;
+      if (wantPlay) startAudio();
+    });
+
+    au.addEventListener("error", function () {
+      audioReady = false;
+
+      if (M.src && !au.dataset.tried) {
+        au.dataset.tried = "1";
+        findOnline();
+      } else {
+        wantPlay = false;
+        setUI(false);
+        say("Lagu gagal dimuat. Periksa file audio dan koneksi.");
+      }
+    });
+
+    au.addEventListener("timeupdate", upd);
+    au.addEventListener("loadedmetadata", upd);
+    au.addEventListener("durationchange", upd);
+
+    au.addEventListener("play", function () {
+      setUI(true);
+    });
+
+    au.addEventListener("pause", function () {
+      setUI(false);
+    });
+
+    au.addEventListener("ended", function () {
+      au.currentTime = 0;
+      setUI(false);
+      upd();
+    });
+  }
+
+  if (!useYT) {
+    bindAudio();
+    if (M.src) useSrc(M.src);
+    else findOnline();
+  }
+
+  function toggle() {
+    if (useYT) {
+      if (!ytReady) {
+        wantPlay = true;
+        say("Memuat lagu...");
+        return;
+      }
+
+      if (yt.getPlayerState() === 1) yt.pauseVideo();
+      else yt.playVideo();
+
+      return;
+    }
+
+    if (!audioReady) {
+      wantPlay = true;
+      say("Memuat lagu...");
+      return;
+    }
+
+    if (au.paused) startAudio();
+    else au.pause();
+  }
+function startAudio() {
+  if (!audioReady) return;
+
+  var p = au.play();
+
+  if (p && p.then) {
+    p.then(function () {
+      wantPlay = false;
+      setUI(true);
+    }).catch(function () {
+      setUI(false);
+      say("Musik gagal diputar, klik tombol play lagi");
+    });
+  }
+}
+  spp.addEventListener("click", toggle);
+  $("snd").addEventListener("click", toggle);
+
+  var spt = $("spt"), seeking = false;
+
+  function seekTo(e) {
+    var r = spt.getBoundingClientRect();
+    var x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+    var d = durT();
+
+    if (isFinite(d) && d > 0) {
+      if (useYT) yt.seekTo(x * d, true);
+      else au.currentTime = x * d;
+
+      upd();
+    }
+  }
+
+  spt.addEventListener("pointerdown", function (e) {
+    seeking = true;
+    try { spt.setPointerCapture(e.pointerId); } catch (x) {}
+    seekTo(e);
+  });
+
+  spt.addEventListener("pointermove", function (e) {
+    if (seeking) seekTo(e);
+  });
+
+  spt.addEventListener("pointerup", function () {
+    seeking = false;
+  });
+
+  spt.addEventListener("pointercancel", function () {
+    seeking = false;
+  });
+
+
+  /* ---------- typewriter ---------- */
+  (function () {
+    var el = $("typ"), ri = 0, ci2 = 0, del = false;
+    function tick() {
+      var w = DATA.roles[ri];
+      ci2 += del ? -1 : 1;
+      el.textContent = w.slice(0, ci2);
+      var dly = del ? 40 : 85;
+      if (!del && ci2 === w.length) { del = true; dly = 1400; }
+      else if (del && ci2 === 0) { del = false; ri = (ri + 1) % DATA.roles.length; dly = 350; }
+      setTimeout(tick, dly);
+    }
+    tick();
+  })();
+
+  /* ---------- kartu: ayunan + tarik + balik ---------- */
+  (function () {
+    var stage = $("stage"), swing = $("swing"), card = $("card");
+    var ang = 0, vel = 1.2, ry = 0, ryT = 0, drag = false, moved = 0, lastA = 0, sx = 0, sy = 0;
+    function pivot() {
+      var r = stage.getBoundingClientRect();
+      return { x: r.left + r.width / 2, y: r.top - 20 };
+    }
+    function angAt(e) {
+      var p = pivot();
+      var dx = e.clientX - p.x, dy = Math.max(60, e.clientY - p.y);
+      var a = Math.atan2(dx, dy) * 180 / Math.PI;
+      return Math.max(-70, Math.min(70, -a * -1));
+    }
+    stage.addEventListener("pointerdown", function (e) {
+      drag = true; moved = 0; sx = e.clientX; sy = e.clientY;
+      try { stage.setPointerCapture(e.pointerId); } catch (x) {}
+      lastA = -angAt(e);
+      vel = 0;
+    });
+    stage.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      moved = Math.max(moved, Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy));
+      var a = -angAt(e);
+      vel = (a - lastA) * 0.6;
+      lastA = a;
+      ang = a;
+    });
+    function up() {
+      if (!drag) return;
+      drag = false;
+      if (moved < 6) { ryT += 180; vel = 1.5; }
+    }
+    stage.addEventListener("pointerup", up);
+    stage.addEventListener("pointercancel", up);
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function loop() {
+      if (!drag) {
+        vel += -ang * 0.018;
+        vel *= 0.985;
+        ang += vel;
+        if (reduce) { ang = 0; vel = 0; }
+      }
+      ry += (ryT - ry) * 0.12;
+      swing.style.transform = "rotate(" + ang.toFixed(2) + "deg)";
+      card.style.transform = "rotateY(" + ry.toFixed(2) + "deg)";
+      requestAnimationFrame(loop);
+    }
+    loop();
+  })();
+
+  /* ---------- latar bintang ---------- */
+  (function () {
+    var cv = $("bg"), cx = cv.getContext && cv.getContext("2d");
+    if (!cx) return;
+    var W = 0, H = 0, st = [];
+    function rs() {
+      W = cv.width = window.innerWidth; H = cv.height = window.innerHeight;
+      st = [];
+      var n = Math.min(160, Math.floor(W * H / 9000));
+      for (var i = 0; i < n; i++) st.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.3 + .2, v: Math.random() * .15 + .02, p: Math.random() * 6 });
+    }
+    rs();
+    window.addEventListener("resize", rs);
+    function dr(t) {
+      cx.clearRect(0, 0, W, H);
+      for (var i = 0; i < st.length; i++) {
+        var s = st[i];
+        s.y += s.v; if (s.y > H) { s.y = 0; s.x = Math.random() * W; }
+        cx.globalAlpha = .35 + .35 * Math.sin(t / 900 + s.p);
+        cx.fillStyle = "#cfe0ff";
+        cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 6.2832); cx.fill();
+      }
+      requestAnimationFrame(dr);
+    }
+    requestAnimationFrame(dr);
+  })();
+
+  /* ---------- navigasi aktif ---------- */
+  (function () {
+    var links = document.querySelectorAll("#nav a");
+    var ids = ["home", "about", "portfolio", "contact"];
+    function onS() {
+      var y = window.scrollY + window.innerHeight * 0.4, cur = 0;
+      for (var i = 0; i < ids.length; i++) {
+        var el = $(ids[i]);
+        if (el && el.offsetTop <= y) cur = i;
+      }
+      for (var j = 0; j < links.length; j++) links[j].className = j === cur ? "on" : "";
+    }
+    window.addEventListener("scroll", onS, { passive: true });
+    onS();
+  })();
+
+  /* ---------- preloader ---------- */
+  (function () {
+    var p = $("pre"), n = 0, done = false;
+    function end() {
+      if (done) return; done = true;
+      p.style.opacity = "0";
+      setTimeout(function () { if (p.parentNode) p.parentNode.removeChild(p); }, 650);
+    }
+    var iv = setInterval(function () {
+      n += 5;
+      if (n >= 100) { n = 100; clearInterval(iv); setTimeout(end, 200); }
+      $("pn").textContent = n;
+      $("pb").style.width = n + "%";
+    }, 40);
+    setTimeout(end, 3500);
+  })();
+})();
+</script>
+</body>
+</html>
